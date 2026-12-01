@@ -1647,3 +1647,35 @@ html[lang="ja"] body{ word-break:keep-all; overflow-wrap:anywhere; }
 /* 띠 배너 여러 줄 순환(2026-11-28): 항목마다 data-start/data-end, 보이는 한 줄만 노출 */
 .promo--multi .promo__link[hidden]{ display:none; }
 .promo--multi .promo__item{ overflow:hidden; text-overflow:ellipsis; }
+/* ===== 제품 상세 설명 영역 A안: 번호 카드형 (2026-12-02 대표 결정) — 기존 토큰만 사용 ===== */
+.pdesc__inner{ counter-reset:pd; }
+.pdesc .pdesc__block{ background:var(--color-bg); border:var(--border) solid var(--color-line); border-radius:var(--radius-md); padding:var(--space-4) var(--space-3); }
+.pdesc .pdesc__block:has(.rvlink){ background:transparent; border:0; padding:0; }
+.pdesc .pdesc__block:not(:has(.rvlink)) > h2::before{ counter-increment:pd; content:counter(pd, decimal-leading-zero); display:block; margin-bottom:var(--space-2); font-size:var(--text-1); font-weight:800; letter-spacing:.12em; color:var(--color-accent); }
+.pdesc .pdesc__inner > .pdesc__block:first-child > p:not(.pinfo__note){ font-size:var(--text-4); line-height:1.6; font-weight:500; color:var(--color-text); max-width:none; }
+.pdesc .pdesc__inner > .pdesc__block:first-child > .pinfo__note{ background:var(--color-surface); border-radius:var(--radius-sm); padding:var(--space-2) var(--space-3); max-width:none; }
+.pdesc .feat3 li{ background:var(--color-surface); border:0; }
+.pdesc .feat3 .ic{ background:var(--color-bg); }
+.pdesc .pick__list{ list-style:none; padding:0; gap:0; max-width:none; }
+.pdesc .pick__list li{ position:relative; padding:var(--space-2) 0 var(--space-2) var(--space-5); border-bottom:var(--border) solid var(--color-line); }
+.pdesc .pick__list li:last-child{ border-bottom:0; }
+.pdesc .pick__list li::before{ content:""; position:absolute; left:0; top:calc(var(--space-2) + 0.3em); width:var(--space-4); height:var(--space-4); background:var(--color-accent);
+  -webkit-mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2.5' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M5 12.5l4.5 4.5L19 7.5'/%3E%3C/svg%3E") center/contain no-repeat;
+          mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2.5' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M5 12.5l4.5 4.5L19 7.5'/%3E%3C/svg%3E") center/contain no-repeat; }
+.pdesc .pick h3{ margin-top:var(--space-4); padding-top:var(--space-4); border-top:var(--border) solid var(--color-line); }
+.pdesc .pick h3 + .pick__list li::before{ background:var(--color-brand);
+  -webkit-mask-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round'%3E%3Ccircle cx='12' cy='12' r='8.5'/%3E%3Cpath d='M12 7.5v5.5M12 16.2v.3'/%3E%3C/svg%3E");
+          mask-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round'%3E%3Ccircle cx='12' cy='12' r='8.5'/%3E%3Cpath d='M12 7.5v5.5M12 16.2v.3'/%3E%3C/svg%3E"); }
+.pdesc .pick__faq{ list-style:none; padding:0; gap:var(--space-2); max-width:none; }
+.pdesc .pick__faq a{ display:flex; align-items:center; justify-content:space-between; gap:var(--space-3); min-height:var(--control-h); padding:var(--space-2) var(--space-3); background:var(--color-surface); border-radius:var(--radius-sm); text-decoration:none; font-size:var(--text-2); line-height:1.5; box-sizing:border-box; }
+.pdesc .pick__faq a::after{ content:"›"; flex:none; font-size:var(--text-4); color:var(--color-accent); line-height:1; }
+.pdesc .pick__faq a:focus-visible{ outline:none; box-shadow:var(--focus-ring); }
+.pdesc .pick > .pinfo__note{ margin-top:var(--space-2); }
+.pdesc .sizet th,.pdesc .sizet th:first-child{ background:var(--color-surface); }
+.pdesc .sizet td:first-child{ background:var(--color-bg); font-weight:700; }
+.pdesc .sizet__cta{ background:var(--color-surface); border-radius:0 var(--radius-sm) var(--radius-sm) 0; }
+@media (min-width:900px){
+  .pdesc .pdesc__inner{ grid-template-columns:1fr; gap:var(--space-4); }
+  .pdesc .pdesc__block{ padding:var(--space-5); }
+  .pdesc .pdesc__block:has(.rvlink){ padding:0; }
+}
