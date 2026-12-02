@@ -1,7 +1,7 @@
 /* 오늘시작 디자인 토큰 v2.0 (2026-10-19) 에디토리얼 화이트 — 외모 > 사용자 정의 > 추가 CSS */
 :root{
   --color-brand:#2B2825;--color-accent:#C42D6E;--color-bg:#FFFFFF;--color-surface:#FFF1F6;--color-text:#151315;--color-muted:#6B6468;
-  --color-naver:#03C75A; /* 네이버 스마트스토어 구매 버튼 전용(2026-12-02 jack 요청). 흰 글자는 대비 2.3:1이라 검정 글자(8.2:1)만 사용 */
+  --color-naver:#03C75A;--color-naver-text:#007A3D; /* 네이버 스마트스토어 구매 버튼 전용(2026-12-02 jack 승인 C안). #03C75A는 흰 바탕 글자 대비 2.3:1이라 테두리에만, 글자는 진한 초록(5.5:1) */
   --color-line:color-mix(in srgb,var(--color-muted) 22%,transparent);
   /* 글자 크기: 모바일 기준(아래 900px 이상에서 PC 값으로 바뀜) — 1 캡션·출처 / 2 보조 설명 / 3 본문 / 4 소제목 / 5 섹션 제목 / 6 페이지 제목 / 7 메인 제목 */
   --text-0:11px;--text-1:13px;--text-2:15px;--text-3:16px;--text-4:19px;--text-5:23px;--text-6:clamp(30px,4vw + 16px,40px);--text-7:clamp(40px,5vw + 16px,64px);
@@ -38,8 +38,8 @@ a{color:var(--color-accent);}
 .btn--primary:hover{background:var(--color-text);border-color:var(--color-text);}
 .btn--secondary{background:transparent;color:var(--color-accent);border-color:var(--color-accent);}
 .btn--secondary:hover{background:var(--color-surface);}
-.btn--naver{background:var(--color-naver);color:var(--color-text);border-color:var(--color-naver);font-weight:700;}
-.btn--naver:hover{background:color-mix(in srgb,var(--color-naver) 85%,var(--color-text));border-color:color-mix(in srgb,var(--color-naver) 85%,var(--color-text));}
+.btn--naver{min-height:calc(var(--control-h) - var(--border) * 2);background:var(--color-bg);color:var(--color-naver-text);border:calc(var(--border) * 2) solid var(--color-naver);font-weight:700;}
+.btn--naver:hover{background:color-mix(in srgb,var(--color-naver) 8%,var(--color-bg));}
 .btn--sm{min-height:var(--control-h-sm);padding:0 var(--space-3);font-size:var(--text-2);}
 .btn--block{width:100%;}
 .card{background:var(--color-surface);border:0;border-radius:var(--radius-md);padding:var(--space-4);box-shadow:var(--shadow-sm);transition:box-shadow .15s;}
