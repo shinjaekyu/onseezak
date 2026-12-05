@@ -1682,3 +1682,14 @@ html[lang="ja"] body{ word-break:keep-all; overflow-wrap:anywhere; }
   .pdesc .pdesc__block{ padding:var(--space-5); }
   .pdesc .pdesc__block:has(.rvlink){ padding:0; }
 }
+
+/* PC 첫 화면 매장 사진 3장 차례로 보이기 (2026-12-05 jack 승인) */
+.hero__img--s2, .hero__img--s3{ display:none; }
+@media (min-width:900px){
+  .hero__img--s2, .hero__img--s3{ display:block; position:absolute; top:0; left:0; width:100%; height:100%; max-height:none; opacity:0; animation:hero-fade 18s infinite; }
+  .hero__img--s3{ animation-delay:6s; }
+  .hero__img--s2{ animation-delay:0s; animation-name:hero-fade2; }
+}
+@keyframes hero-fade2{ 0%,30%{opacity:0} 36%,63%{opacity:1} 69%,100%{opacity:0} }
+@keyframes hero-fade{ 0%,30%{opacity:0} 36%,63%{opacity:1} 69%,100%{opacity:0} }
+@media (prefers-reduced-motion:reduce){ .hero__img--s2, .hero__img--s3{ animation:none; opacity:0; } }
