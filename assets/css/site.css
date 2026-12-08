@@ -1693,3 +1693,28 @@ html[lang="ja"] body{ word-break:keep-all; overflow-wrap:anywhere; }
 @keyframes hero-fade2{ 0%,30%{opacity:0} 36%,63%{opacity:1} 69%,100%{opacity:0} }
 @keyframes hero-fade{ 0%,30%{opacity:0} 36%,63%{opacity:1} 69%,100%{opacity:0} }
 @media (prefers-reduced-motion:reduce){ .hero__img--s2, .hero__img--s3{ animation:none; opacity:0; } }
+
+/* 의료기관 제휴 안내 노출(2026-12-08 jack 승인 B안 + 진한색 버튼): 헤더 작은 링크, 모바일 메뉴 FOR CLINICS, 메인 하단 섹션 */
+.mnav__link--b2b{ color:var(--color-muted); font-size:var(--text-2); }
+.hdr-b2b{ display:none; font-size:var(--text-1); font-weight:600; color:var(--color-muted); text-decoration:none; white-space:nowrap; margin-left:auto; margin-right:var(--space-3); }
+.hdr-b2b:hover{ color:var(--color-text); text-decoration:underline; }
+.hdr-b2b:focus-visible{ outline:none; box-shadow:var(--focus-ring); border-radius:var(--radius-sm); }
+@media (min-width:900px){ .hdr-b2b{ display:inline-block; } .hdr-b2b + .hdr-langs{ margin-left:0; } }
+.b2b{ background:var(--color-bg); border-top:var(--border) solid var(--color-line); padding-block:var(--space-6); padding-inline:var(--gutter-l) var(--gutter-r); }
+.b2b__inner{ max-width:var(--container); margin:0 auto; display:grid; gap:var(--space-4); }
+.b2b__title{ margin:0 0 var(--space-2); font-size:var(--text-5); line-height:var(--leading-tight); color:var(--color-text); }
+.b2b__lead{ margin:0; font-size:var(--text-2); line-height:var(--leading-body); color:var(--color-muted); max-width:var(--measure); }
+.b2b__list{ list-style:none; margin:0; padding:0; display:grid; border-top:var(--border) solid var(--color-line); }
+.b2b__list li{ display:grid; gap:var(--space-1); padding:var(--space-3) 0; border-bottom:var(--border) solid var(--color-line); font-size:var(--text-2); line-height:var(--leading-body); color:var(--color-muted); }
+.b2b__list b{ color:var(--color-text); font-size:var(--text-3); }
+.b2b__actions{ display:flex; flex-wrap:wrap; align-items:center; gap:var(--space-3); }
+.b2b__tel{ font-size:var(--text-2); font-weight:600; color:var(--color-text); }
+.b2b__tel:focus-visible{ outline:none; box-shadow:var(--focus-ring); border-radius:var(--radius-sm); }
+@media (min-width:900px){
+  .b2b__inner{ grid-template-columns:1fr 1fr; column-gap:var(--space-7); align-items:start; }
+  .b2b__list{ grid-row:span 2; }
+  .b2b__list li{ grid-template-columns:120px 1fr; gap:var(--space-3); align-items:baseline; }
+}
+body .b2b .btn--secondary{ min-height:var(--control-h); font-weight:700; background:var(--color-brand); color:var(--color-bg); border-color:var(--color-brand); }
+body .b2b .btn--secondary:hover{ background:var(--color-text); border-color:var(--color-text); }
+@media (max-width:899px){ .b2b__actions .btn{ width:100%; justify-content:center; } }
