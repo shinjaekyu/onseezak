@@ -1,6 +1,6 @@
 /* 오늘시작 디자인 토큰 v2.0 (2026-10-19) 에디토리얼 화이트 — 외모 > 사용자 정의 > 추가 CSS */
 :root{
-  --color-brand:#2B2825;--color-accent:#C42D6E;--color-bg:#FFFFFF;--color-surface:#FFF1F6;--color-text:#151315;--color-muted:#6B6468;
+  --color-brand:#2B2825;--color-accent:#C42D6E;--color-bg:#FFFFFF;--color-surface:#F6F4F1;--color-text:#151315;--color-muted:#6B6468;
   --color-naver:#03C75A;--color-naver-text:#007A3D; /* 네이버 스마트스토어 구매 버튼 전용(2026-12-02 jack 승인 C안). #03C75A는 흰 바탕 글자 대비 2.3:1이라 테두리에만, 글자는 진한 초록(5.5:1) */
   --color-line:color-mix(in srgb,var(--color-muted) 22%,transparent);
   /* 글자 크기: 모바일 기준(아래 900px 이상에서 PC 값으로 바뀜) — 1 캡션·출처 / 2 보조 설명 / 3 본문 / 4 소제목 / 5 섹션 제목 / 6 페이지 제목 / 7 메인 제목 */
@@ -70,14 +70,11 @@ textarea.field__input{min-height:calc(var(--control-h) * 2.5);padding:var(--spac
 summary{min-height:var(--control-h-sm);box-sizing:border-box;}
 @media (min-width:900px){:root{--text-1:13px;--text-2:16px;--text-3:17px;--text-4:21px;--text-5:26px;}}
 @media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important}}
-/* PC(900px 이상) 라이트 모드: 분홍은 포인트(주요 버튼·라벨·태그)에만 — 넓은 배경은 중성 웜그레이 */
-@media (min-width:900px){
-  :root{ --color-surface:#F6F4F1; }
-  body .btn--secondary{ color:var(--color-text); border-color:var(--color-text); }
-  body .btn--secondary:hover{ background:var(--color-surface); }
-  body .promo{ background:var(--color-brand); }
-  body .promo__tag{ background:var(--color-accent); border-color:var(--color-accent); color:#FFFFFF; }
-}
+/* 색 정리(2026-12-08 jack 승인 A안): 모바일·PC 같은 색. 분홍은 포인트(주요 버튼·라벨·태그)에만 — 넓은 배경은 중성 웜그레이 */
+body .btn--secondary{ color:var(--color-text); border-color:var(--color-text); }
+body .btn--secondary:hover{ background:var(--color-surface); }
+body .promo{ background:var(--color-brand); }
+body .promo__tag{ background:var(--color-accent); border-color:var(--color-accent); color:var(--color-bg); }
 /* ============================================================
    공통 헤더 (모든 페이지 상단)
    ============================================================ */
@@ -302,7 +299,7 @@ body{ padding-bottom:calc(var(--control-h) + env(safe-area-inset-bottom,0px)); }
 @media (min-width:900px){
   .hero{ padding-top:0; }
   .hero__inner{ max-width:none; grid-template-columns:1fr; gap:var(--space-6); align-items:start; }
-  .hero__media{ order:-1; position:relative; margin-inline:calc(var(--gutter-l-lg) * -1) calc(var(--gutter-r-lg) * -1); --ov-ink:#1C1A18; --ov-text:#F4F2EF; --ov-sub:#D9D2C9; }
+  .hero__media{ order:-1; position:relative; margin-inline:calc(var(--gutter-l-lg) * -1) calc(var(--gutter-r-lg) * -1); --ov-ink:var(--color-brand); --ov-text:var(--color-bg); --ov-sub:var(--color-surface); }
   .hero__img{ aspect-ratio:21 / 9; max-height:72vh; object-fit:cover; object-position:50% 62%; }
   .hero__over{ position:absolute; inset:0; display:flex; flex-direction:column; justify-content:flex-end;
     padding:var(--space-8) max(var(--gutter-r-lg), calc((100% - var(--container)) / 2)) var(--space-6) max(var(--gutter-l-lg), calc((100% - var(--container)) / 2));
@@ -714,7 +711,7 @@ body{ padding-bottom:calc(var(--control-h) + env(safe-area-inset-bottom,0px)); }
 .sg-table th[scope="row"]{ white-space:nowrap; }
 
 /* 재는 위치 — 모델 사진 + 표시선. 사진은 항상 밝으므로 라이트 값으로 고정 */
-.sg-photo{ --color-brand:#2B2825; --color-surface:#F4F2EF; --color-accent:#8C7B6B; margin:0; display:grid; gap:var(--space-3); justify-items:center; }
+.sg-photo{ margin:0; display:grid; gap:var(--space-3); justify-items:center; }
 .sg-photo__frame{ position:relative; width:100%; max-width:calc(var(--measure) * 0.65); background:var(--color-surface); }
 .sg-photo__frame img{ display:block; width:100%; height:auto; }
 .sg-photo__frame svg{ position:absolute; inset:0; width:100%; height:100%; }
@@ -1496,7 +1493,7 @@ html[lang="ja"] body{ word-break:keep-all; overflow-wrap:anywhere; }
   .hero__inner{ gap:var(--space-5); }
   .hero__media{ order:-1; margin-inline:calc(var(--gutter-l) * -1) calc(var(--gutter-r) * -1); }
   /* D안: 매장 사진 + 제목 겹침 (2026-10-20). 사진 위 글자색은 사진 기준이라 라이트 토큰 값 고정 */
-  .hero__media{ position:relative; --ov-ink:#1C1A18; --ov-text:#F4F2EF; --ov-sub:#D9D2C9; }
+  .hero__media{ position:relative; --ov-ink:var(--color-brand); --ov-text:var(--color-bg); --ov-sub:var(--color-surface); }
   .hero__media .hero__img{ display:none; }
   .hero__img-m{ display:block; width:100%; height:auto; aspect-ratio:4 / 5; max-height:72vh; object-fit:cover; object-position:50% 60%; background:var(--color-surface); }
   .hero__over{ display:block; position:absolute; left:0; right:0; bottom:0; padding:var(--space-8) var(--gutter-r) var(--space-4) var(--gutter-l); background:linear-gradient(to top, color-mix(in srgb, var(--ov-ink) 82%, transparent), transparent); color:var(--ov-text); pointer-events:none; }
@@ -1718,3 +1715,18 @@ html[lang="ja"] body{ word-break:keep-all; overflow-wrap:anywhere; }
 body .b2b .btn--secondary{ min-height:var(--control-h); font-weight:700; background:var(--color-brand); color:var(--color-bg); border-color:var(--color-brand); }
 body .b2b .btn--secondary:hover{ background:var(--color-text); border-color:var(--color-text); }
 @media (max-width:899px){ .b2b__actions .btn{ width:100%; justify-content:center; } }
+
+/* 메인 A안(2026-12-08 jack 승인) */
+.nw-home__lead{ display:none; }                 /* 이벤트: 제목·기간·버튼만 */
+.nw-home__title{ font-size:var(--text-4); }
+.b2b__actions{ align-self:end; }
+@media (max-width:899px){
+  .hero__img-m{ aspect-ratio:4 / 3; object-position:50% 58%; }   /* 첫 화면에 버튼이 보이도록 사진 높이 줄임 */
+  .hero__over{ padding-top:var(--space-6); }
+  .hero__over .hero__over-t{ font-size:var(--text-6); }
+  .hero__side{ display:flex; flex-direction:column; }
+  .hero__actions{ order:-1; }                                       /* 버튼을 제목 바로 아래로 */
+  .hero__trust{ grid-template-columns:1fr 1fr; }                    /* 근거 띠 2×2 */
+  .hero__trust li:nth-child(3){ border-left:0; border-top:var(--border) solid var(--color-line); }
+  .hero__trust li:nth-child(4){ grid-column:auto; border-left:var(--border) solid var(--color-line); border-top:var(--border) solid var(--color-line); padding-block:var(--space-3); }
+}
