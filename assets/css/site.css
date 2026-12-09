@@ -1454,8 +1454,9 @@ body{ padding-bottom:calc(var(--control-h) + env(safe-area-inset-bottom,0px)); }
 :lang(ja) body, :root:lang(ja){ font-family:"Hiragino Sans","Hiragino Kaku Gothic ProN","Noto Sans JP","Yu Gothic",Meiryo,sans-serif; }
 :lang(ja) .en-hero__title, :lang(ja) .en-sec p, :lang(ja) .en-list, :lang(ja) .faq__a p{ line-break:strict; }
 :lang(ja) .en-hero *, :lang(ja) .en-sec *{ line-break:strict; }
-/* 일본어: 단어(문절) 중간 줄바꿈 방지 — <wbr> 위치에서만 줄바꿈, 넘칠 때만 강제 줄바꿈 */
-html[lang="ja"] body{ word-break:keep-all; overflow-wrap:anywhere; }
+/* 일본어: 문절(<wbr>) 위치에서 줄바꿈 + 금칙 처리. 넘칠 때만 강제 줄바꿈 */
+html[lang="ja"] body{ word-break:keep-all; line-break:strict; overflow-wrap:anywhere; }
+
 /* 전화번호·우편번호·영업시간은 한 줄 유지 */
 .keep-line, .en-info a[href^="tel:"]{ white-space:nowrap; }
 /* 한국어 헤더의 외국어 링크 */
@@ -1478,9 +1479,14 @@ html[lang="ja"] body{ word-break:keep-all; overflow-wrap:anywhere; }
 /* 일본어 자간·어절 줄바꿈 */
 :lang(ja) .label{ letter-spacing:.04em; text-transform:none; }
 :lang(ja) .en-hero__title, :lang(ja) .header__logo{ letter-spacing:0; }
-/* 일본어: <wbr>(어절) 위치에서만 줄바꿈 */
-:lang(ja) .en-hero, :lang(ja) .en-hero *, :lang(ja) .en-sec, :lang(ja) .en-sec *, :lang(ja) .en-sec p, :lang(ja) .faq__a p, :lang(ja) .faq__a .faq__list{ word-break:keep-all; overflow-wrap:anywhere; }
-:lang(ja) .en-sec .faq__item summary, :lang(ja) .en-sec .faq__item summary *{ word-break:keep-all; overflow-wrap:anywhere; }
+/* 일본어 줄바꿈(2026-12-09)
+   - 모든 글: 문절(<wbr>, Google BudouX 기준) 위치에서만 줄바꿈 → 단어 중간(クリニッ/ク 등)에서 끊기지 않게
+   - 금칙 처리(line-break:strict): 「。、」」·작은 가나(ッ·ャ)·장음(ー)이 줄 맨 앞에 오지 않게
+   - 본문은 text-wrap:pretty(마지막 줄 한 글자 방지), 제목은 balance(줄 길이 고르게) */
+:lang(ja) .en-hero, :lang(ja) .en-hero *, :lang(ja) .en-sec, :lang(ja) .en-sec *{ word-break:keep-all; line-break:strict; overflow-wrap:anywhere; }
+:lang(ja) .en-hero :is(p,li,dd), :lang(ja) .en-sec :is(p,li,dd){ text-wrap:pretty; }
+:lang(ja) :is(.en-hero,.en-sec) :is(h2,h3,.faq__q){ text-wrap:balance; }
+:lang(ja) .en-sec .faq__a p, :lang(ja) .en-sec .faq__item summary{ word-break:keep-all; }
 /* ============================================================
    메인 — 모바일 전용(900px 미만): 첫 화면 임팩트, 세로 길이 단축
    ============================================================ */
