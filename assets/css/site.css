@@ -1752,3 +1752,14 @@ body .b2b .btn--secondary:hover{ background:var(--color-text); border-color:var(
 .en-hero__note{ margin:var(--space-3) 0 0; font-size:var(--text-2); color:var(--color-muted); }
 .en-hero__note a{ color:var(--color-brand); }
 .en-hero__note a:focus-visible{ outline:none; box-shadow:var(--focus-ring); }
+
+/* 입는 법 (howto) */
+.howto__list{ list-style:none; margin:0; padding:0 0 var(--space-2); display:grid; grid-auto-flow:column; grid-auto-columns:78%; gap:var(--space-2); overflow-x:auto; scroll-snap-type:x mandatory; overscroll-behavior-x:contain; }
+.howto__list li{ scroll-snap-align:start; }
+.howto__list img{ display:block; width:100%; height:auto; border-radius:var(--radius-sm); border:var(--border) solid var(--color-line); }
+.howto__list:focus-visible{ outline:none; box-shadow:var(--focus-ring); }
+.howto__text ol{ margin:var(--space-2) 0 0; padding-left:var(--space-4); display:grid; gap:var(--space-1); }
+.howto__notes{ display:grid; gap:var(--space-2); }
+.howto__notes p{ background:var(--color-surface); border-radius:var(--radius-sm); padding:var(--space-3); }
+.howto__notes b{ display:block; margin-bottom:var(--space-1); }
+@media (min-width:900px){ .howto__list{ grid-auto-flow:row; grid-template-columns:repeat(4,1fr); overflow:visible; } }
