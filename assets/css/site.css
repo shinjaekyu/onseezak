@@ -1736,3 +1736,19 @@ body .b2b .btn--secondary:hover{ background:var(--color-text); border-color:var(
   .hero__trust li:nth-child(3){ border-left:0; border-top:var(--border) solid var(--color-line); }
   .hero__trust li:nth-child(4){ grid-column:auto; border-left:var(--border) solid var(--color-line); border-top:var(--border) solid var(--color-line); padding-block:var(--space-3); }
 }
+
+/* 영어 매장 방문 안내 /en/visit/ (2026-12-09) */
+.en-visit-top{ padding-block:var(--space-6) var(--space-7); }
+.en-crumb{ margin:0 0 var(--space-4); font-size:var(--text-1); color:var(--color-muted); }
+.en-crumb a{ color:var(--color-muted); }
+.en-crumb a:focus-visible{ outline:none; box-shadow:var(--focus-ring); }
+.en-visit__title{ margin:0 0 var(--space-3); font-size:var(--text-6); line-height:1.2; color:var(--color-text); }
+.en-sec p.en-visit__answer{ font-size:var(--text-4); line-height:var(--leading-body); margin:0 0 var(--space-5); }
+.en-taxi{ max-width:var(--measure); padding:var(--space-4); border:var(--border) solid var(--color-text); border-radius:var(--radius-md); background:var(--color-bg); }
+.en-sec .en-taxi p{ margin:0; }
+.en-sec .en-taxi__label{ font-size:var(--text-1); font-weight:700; color:var(--color-muted); }
+.en-sec .en-taxi__addr{ margin:var(--space-2) 0; font-size:var(--text-5); font-weight:700; line-height:1.4; word-break:keep-all; color:var(--color-text); }
+.en-sec .en-taxi__sub{ font-size:var(--text-2); color:var(--color-muted); }
+.en-hero__note{ margin:var(--space-3) 0 0; font-size:var(--text-2); color:var(--color-muted); }
+.en-hero__note a{ color:var(--color-brand); }
+.en-hero__note a:focus-visible{ outline:none; box-shadow:var(--focus-ring); }
