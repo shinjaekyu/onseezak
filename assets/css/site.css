@@ -1818,3 +1818,16 @@ body.home{ --text-0:13px; --text-1:13px; --text-2:16px; --text-3:16px; --text-5:
 /* 설명 문장은 검정, 회색은 캡션만 */
 .home .store__lead, .home .guide__lead, .home .b2b__lead{ color:var(--color-text); }
 .home .gmeta b{ color:var(--color-text); }
+
+/* 세탁 만화 (2026-12-12 jack 선택 B 마네킹 캐릭터) — 모바일 옆으로 넘기기, PC 2열(말풍선 글자 크기 유지) */
+.carecomic{ margin:var(--space-4) 0; min-width:0; max-width:100%; }
+.carecomic__list{ max-width:100%; list-style:none; margin:0; padding:0 0 var(--space-2); display:grid; grid-auto-flow:column; grid-auto-columns:78%; gap:var(--space-2); overflow-x:auto; scroll-snap-type:x mandatory; overscroll-behavior-x:contain; }
+.carecomic__list li{ scroll-snap-align:start; }
+.carecomic__list img{ display:block; width:100%; height:auto; border-radius:var(--radius-sm); }
+.carecomic__list p{ margin:var(--space-2) 0 0; display:flex; gap:var(--space-2); font-size:var(--text-2); line-height:var(--leading-tight); word-break:keep-all; }
+.carecomic__list b{ color:var(--color-brand); }
+.carecomic__list:focus-visible{ outline:none; box-shadow:var(--focus-ring); }
+.carecomic__intro{ margin:0 0 var(--space-3); font-size:var(--text-2); word-break:keep-all; }
+.carecomic__end{ margin:var(--space-3) 0 0; font-size:var(--text-4); font-weight:700; line-height:var(--leading-tight); color:var(--color-brand); word-break:keep-all; }
+.carecomic__cap{ margin-top:var(--space-2); font-size:var(--text-1); color:var(--color-muted); word-break:keep-all; }
+@media (min-width:900px){ .carecomic__list{ grid-auto-flow:row; grid-template-columns:repeat(2,1fr); gap:var(--space-4) var(--space-3); overflow:visible; } }
