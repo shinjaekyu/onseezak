@@ -1833,3 +1833,9 @@ body.home{ --text-0:13px; --text-1:13px; --text-2:16px; --text-3:16px; --text-5:
 @media (min-width:900px){ .carecomic__list{ grid-auto-flow:row; grid-template-columns:repeat(2,1fr); gap:var(--space-4) var(--space-3); overflow:visible; } }
 /* 매장 방문 4칸 (2026-12-12 오늘이) — PC에서는 4칸 한 줄 */
 @media (min-width:900px){ .fs-flow .carecomic__list{ grid-template-columns:repeat(4,1fr); } }
+/* FAQ 머리 오늘이 인사 (2026-12-12) */
+.faqhi{ display:flex; align-items:center; gap:var(--space-3); max-width:var(--measure); }
+.faqhi img{ flex:none; width:var(--space-8); height:auto; border-radius:var(--radius-sm); }
+.faqhi__say{ margin:0; background:var(--color-bg); border:var(--border) solid var(--color-line); border-radius:var(--radius-md); padding:var(--space-2) var(--space-3); font-size:var(--text-2); line-height:var(--leading-tight); word-break:keep-all; }
+.faqhi__say b{ display:block; margin-bottom:var(--space-1); font-size:var(--text-1); color:var(--color-brand); }
+@media (min-width:900px){ .faqhi img{ width:calc(var(--space-8) * 1.5); } }
