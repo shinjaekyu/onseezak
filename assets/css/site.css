@@ -1839,3 +1839,5 @@ body.home{ --text-0:13px; --text-1:13px; --text-2:16px; --text-3:16px; --text-5:
 .faqhi__say{ margin:0; background:var(--color-bg); border:var(--border) solid var(--color-line); border-radius:var(--radius-md); padding:var(--space-2) var(--space-3); font-size:var(--text-2); line-height:var(--leading-tight); word-break:keep-all; }
 .faqhi__say b{ display:block; margin-bottom:var(--space-1); font-size:var(--text-1); color:var(--color-brand); }
 @media (min-width:900px){ .faqhi img{ width:calc(var(--space-8) * 1.5); } }
+/* 404 오늘이 (2026-12-13) */
+.nf__img{ justify-self:center; width:calc(var(--space-8) * 2.5); max-width:100%; height:auto; border-radius:var(--radius-sm); }
