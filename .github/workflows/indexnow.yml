@@ -4,7 +4,7 @@ on:
     branches: [main]
   # 수동 실행: 사이트 전체(사이트맵 주소 전부)를 다시 알림
   workflow_dispatch:
-  # 이 파일을 고치는 PR에서는 첫 화면 1개만 보내 응답을 확인(진단용)
+  # 이 파일을 고치는 PR에서는 가이드 1개만 보내 응답을 확인(진단용)
   pull_request:
     paths: ['.github/workflows/indexnow.yml']
 jobs:
@@ -27,7 +27,7 @@ jobs:
             workflow_dispatch)
               URLS=$(grep -o '<loc>[^<]*' sitemap.xml | sed 's/<loc>//' | sort -u) ;;
             pull_request)
-              URLS="https://onseezak.com/" ;;
+              URLS="https://onseezak.com/guide/how-to-measure/" ;;
             *)
               URLS=$(git diff --name-only HEAD~1 HEAD -- '*.html' | grep -v '^404.html$' | sed -e 's#index\.html$##' -e 's#^#https://onseezak.com/#' | sort -u) ;;
           esac
