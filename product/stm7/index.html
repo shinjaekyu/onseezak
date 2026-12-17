@@ -12,7 +12,7 @@
 <meta property="og:title" content="STM7 남성 보디수트 | 오늘시작 압박복">
 <meta property="og:description" content="STM7 남성 보디수트: 앞지퍼 · 어깨끈 조절 · 길이·소매 상담 후 결정. 착용 부위 남성 · 상체 · 복부 · 허벅지. 압구정 매장에서 상담 후 사이즈를 재고 맞춤 제작하며, 네이버 스마트스토어에서도 구매할 수 있습니다.">
 <meta property="og:url" content="https://onseezak.com/product/stm7/">
-<meta property="og:image" content="https://onseezak.com/assets/img/stm7-full-front.webp">
+<meta property="og:image" content="https://onseezak.com/assets/img/og/stm7-full-front.jpg">
 <meta property="og:locale" content="ko_KR">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="theme-color" content="#F6F4F1">
@@ -203,5 +203,7 @@ document.addEventListener('click',function(e){var a=e.target.closest('a');if(!a)
 document.addEventListener('toggle',function(e){var d=e.target;if(d.tagName!=='DETAILS'||!d.open)return;var s=d.querySelector('summary');ev('faq_open',{question:(s?s.textContent:'').trim().slice(0,80),item:d.id||''});},true);
 var marks=[25,50,75,100],sent={};addEventListener('scroll',function(){var h=document.documentElement,p=Math.round((scrollY+innerHeight)/h.scrollHeight*100);marks.forEach(function(m){if(p>=m&&!sent[m]){sent[m]=1;ev('scroll_depth',{percent:m});}});},{passive:true});
 })();</script>
+<button type="button" class="share-fab" data-share aria-label="이 페이지 링크 보내기" title="이 페이지 링크 보내기"><svg class="ic-share" viewBox="0 0 24 24" aria-hidden="true"><circle cx="18" cy="5" r="2.5"/><circle cx="6" cy="12" r="2.5"/><circle cx="18" cy="19" r="2.5"/><path d="M8.2 10.8l7.6-4.4M8.2 13.2l7.6 4.4"/></svg></button>
+<script src="/assets/js/share.js" defer></script>
 </body>
 </html>
