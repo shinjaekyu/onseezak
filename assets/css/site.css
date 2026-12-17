@@ -1956,3 +1956,4 @@ body:has(.share-fab)::after{ content:""; display:block; height:calc(var(--contro
   .vd-hero__vid{position:relative;inset:auto;grid-column:2;grid-row:1;width:auto;height:100%;aspect-ratio:9/16;max-height:calc(var(--space-8) * 9)}
   .vd-hero__copy{grid-column:1;grid-row:1;align-self:center;max-width:none;margin:0;padding-left:max(var(--gutter-l-lg),calc((100vw - var(--container)) / 2 + var(--space-4)))}
 }
+.vd-nw,.vd-more{white-space:nowrap}
