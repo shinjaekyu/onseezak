@@ -1764,6 +1764,16 @@ body .b2b .btn--secondary:hover{ background:var(--color-text); border-color:var(
 .howto__notes p{ background:var(--color-surface); border-radius:var(--radius-sm); padding:var(--space-3); }
 .howto__notes b{ display:block; margin-bottom:var(--space-1); }
 @media (min-width:900px){ .howto__list{ grid-auto-flow:row; grid-template-columns:repeat(4,1fr); overflow:visible; } }
+/* 영어 제품 목록 /en/products/ (2026-12-10) */
+.en-sec .en-pl__h{ margin:var(--space-7) 0 var(--space-4); }
+.en-sec .en-pl__h:first-child{ margin-top:0; }
+.en-pl__grid .pcard__name{ font-size:var(--text-2); }
+.en-pl__grid .pcard__desc{ margin:0 0 var(--space-1); font-size:var(--text-1); line-height:1.5; }
+.en-pl__grid .pcard__img--sq{ aspect-ratio:3/4; }
+.en-sec p.en-pl__jump{ margin:var(--space-4) 0 0; font-size:var(--text-2); color:var(--color-muted); }
+.en-pl__jump a, .en-pl__note a{ color:var(--color-brand); }
+.en-pl__jump a:focus-visible{ outline:none; box-shadow:var(--focus-ring); }
+.en-sec p.en-pl__note{ margin-top:var(--space-6); font-size:var(--text-1); color:var(--color-muted); }
 
 /* ============================================================
    메인 A 정리형 (2026-12-11 jack 선택) — 메인(body.home)에만 적용
