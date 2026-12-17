@@ -40,9 +40,11 @@ jobs:
           NJSON=$(mk "$NURLS")
           echo "$JSON"
 
-          # Bing은 api.indexnow.org와 Bing 직접 주소 둘 다 보냄(한쪽이 막혀도 전달되도록)
+          # api.indexnow.org는 Bing 등에 함께 전달됨.
+          # 참고(2026-12-17): Bing은 403 "UserForbiddedToAccessSite"를 돌려주지만
+          # Bing 웹마스터 도구 IndexNow 목록에는 주소가 실제로 접수됨 → 403은 경고로만 남김
           FAIL=0
-          for EP in https://api.indexnow.org/indexnow https://www.bing.com/indexnow https://searchadvisor.naver.com/indexnow; do
+          for EP in https://api.indexnow.org/indexnow https://searchadvisor.naver.com/indexnow; do
             BODY="$JSON"
             if [ "$EP" = "https://searchadvisor.naver.com/indexnow" ]; then
               [ -z "$NURLS" ] && { echo "$EP 보낼 주소 없음(첫 화면만 바뀜)"; continue; }
@@ -52,6 +54,7 @@ jobs:
             echo "$EP $CODE $(head -c 500 resp.txt)"
             case "$CODE" in
               200|202) ;;
+              403) if grep -q UserForbiddedToAccessSite resp.txt; then echo "::warning::$EP 403(Bing 인증 응답, 웹마스터 도구에는 접수되는 것으로 확인)"; else echo "::warning::$EP 응답 403"; FAIL=1; fi ;;
               *) echo "::warning::$EP 응답 $CODE — 알림이 전달되지 않았을 수 있음"; FAIL=1 ;;
             esac
           done
