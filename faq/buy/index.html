@@ -82,6 +82,7 @@ var p=location.pathname.replace(/index\.html$/,'');h.querySelectorAll('.nav__lin
     <p class="label">FAQ · 11문항</p>
     <h1 id="faq-title" class="faq-head__title">구매 · 교환 · 매장</h1>
     <p class="faq-head__lead">오늘시작 제품의 구매·교환·매장 이용 안내입니다.</p>
+    <div class="faqhi"><img src="/assets/img/faq-hi/oneul-buy.webp" alt="오늘이가 매장 계산대 옆에서 분홍 손잡이 쇼핑백을 들고 있는 그림. 계산대 위에 줄자가 있다" width="680" height="746" decoding="async"><p class="faqhi__say"><b>오늘이</b>매장에서 사이즈를 재고, 맞춰서 만들어요.</p></div>
     <form class="faq-search" role="search" onsubmit="return false">
       <label for="faq-q" class="sr-only">이 주제 안에서 검색</label>
       <input id="faq-q" class="field__input" type="search" placeholder="이 주제 안에서 검색" autocomplete="off">
@@ -107,7 +108,7 @@ var p=location.pathname.replace(/index\.html$/,'');h.querySelectorAll('.nav__lin
           <a class="btn btn--secondary" href="tel:0260800252">02-6080-0252</a>
         </div>
       </section>
-      <p class="faq-ref__note">작성 <a href="/about/#editorial">오늘시작 대표 신재규 (압박복 제작·병원 납품)</a> · 최신 수정 2026-11-18 · 답변마다 적힌 근거는 공개된 의료기관·학회·공공기관·논문·법령 자료이며, 특정 기관과 협업 관계는 없습니다. 의료기관 안내와 관련 법령은 바뀔 수 있습니다.</p>
+      <p class="faq-ref__note">작성 <a href="/about/#editorial">오늘시작 대표 신재규 (압박복 제작·병원 납품)</a> · 최신 수정 2026-11-18 · 답변마다 적힌 근거는 공개된 의료기관·학회·공공기관·논문·법령 자료이며, 근거로 든 기관과 협업 관계는 없습니다. 의료기관 안내와 관련 법령은 바뀔 수 있습니다.</p>
     </div>
   </div>
 </div>
@@ -192,5 +193,7 @@ document.addEventListener('click',function(e){var a=e.target.closest('a');if(!a)
 document.addEventListener('toggle',function(e){var d=e.target;if(d.tagName!=='DETAILS'||!d.open)return;var s=d.querySelector('summary');ev('faq_open',{question:(s?s.textContent:'').trim().slice(0,80),item:d.id||''});},true);
 var marks=[25,50,75,100],sent={};addEventListener('scroll',function(){var h=document.documentElement,p=Math.round((scrollY+innerHeight)/h.scrollHeight*100);marks.forEach(function(m){if(p>=m&&!sent[m]){sent[m]=1;ev('scroll_depth',{percent:m});}});},{passive:true});
 })();</script>
+<button type="button" class="share-fab" data-share aria-label="이 페이지 링크 보내기" title="이 페이지 링크 보내기"><svg class="ic-share" viewBox="0 0 24 24" aria-hidden="true"><circle cx="18" cy="5" r="2.5"/><circle cx="6" cy="12" r="2.5"/><circle cx="18" cy="19" r="2.5"/><path d="M8.2 10.8l7.6-4.4M8.2 13.2l7.6 4.4"/></svg></button>
+<script src="/assets/js/share.js" defer></script>
 </body>
 </html>

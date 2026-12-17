@@ -55,7 +55,7 @@
       <li><b>In-store measurement</b><span>About 30 minutes for a full-body measurement, plus consultation</span></li>
       <li><b>Ready in 4–6 hours</b><span>You can receive it the same day</span></li>
       <li><b>Clinic delivery</b><span>Delivered to your clinic on the day of your surgery</span></li>
-      <li><b>Free resizing</b><span>If your size changes within one year after surgery, we resize it in our store free of charge, as often as needed (zipper replacement costs KRW 10,000; the face band (F93) and bra (ST87) are not eligible)</span></li>
+      <li><b>Free resizing</b><span>If your size changes within one year after surgery, we resize it in our store free of charge, as often as needed (zipper replacement is charged separately; the face band (F93) and bra (ST87) are not eligible)</span></li>
     </ul>
     <div class="en-actions">
       <a class="btn btn--primary" href="https://pf.kakao.com/_fgMsxj/chat" target="_blank" rel="noopener">Message us on KakaoTalk</a>
@@ -92,7 +92,7 @@
       <li><b>We make your garment</b><span>It will be ready within 4–6 hours.</span></li>
       <li><b>Receive it at our store, your clinic or your hotel</b><span>Collect it in person, or we will deliver it to your clinic on the day of your surgery. Once payment is complete, we can also deliver it to your hotel.</span></li>
     </ol>
-    <p>We make 18 styles for the abdomen, thighs, arms, chest, face and full body, including full-body suits and options for men. Prices start from <span class="keep-line">KRW 27,500</span> and vary by product. We accept international credit cards and cash. <a href="/en/products/">See all our garments and prices</a></p>
+    <p>We make 18 styles for the abdomen, thighs, arms, chest, face and full body, including full-body suits and options for men. Prices vary by product. Ask us in store or by message for the price of the garment you need. We accept international credit cards and cash. <a href="/en/products/">See all our garments</a></p>
   </div>
 </section>
 
@@ -126,7 +126,7 @@
         <p>Contact your clinic immediately if one side suddenly becomes much more swollen or painful, if you notice redness, warmth or discharge, if blisters appear, or if your pain is not controlled by medication. If you are short of breath, have chest pain, or one leg is swollen and painful, get emergency medical help right away. Call 119, Korea's emergency number, if you cannot reach your clinic.</p>
       </div></details>
       <details class="faq__item" id="e9"><summary><span class="faq__q">How much does a compression garment cost?</span></summary><div class="faq__a">
-        <p>Prices start from <span class="keep-line">KRW 27,500</span> and vary by area and style. Tell us which area is being treated and we will let you know the price of the matching garment.</p>
+        <p>Prices vary by area and style. Tell us which area is being treated and we will let you know the price of the matching garment.</p>
       </div></details>
       <details class="faq__item" id="e10"><summary><span class="faq__q">Can you deliver it to my hotel?</span></summary><div class="faq__a">
         <p>Yes. Once payment is complete, we can deliver it to your hotel. Please tell us the hotel name and when you would like to receive it when you book.</p>
@@ -176,5 +176,7 @@ document.addEventListener('click',function(e){var a=e.target.closest('a');if(!a)
 document.addEventListener('toggle',function(e){var d=e.target;if(d.tagName!=='DETAILS'||!d.open)return;var s=d.querySelector('summary');ev('faq_open',{question:(s?s.textContent:'').trim().slice(0,80),item:d.id||''});},true);
 var marks=[25,50,75,100],sent={};addEventListener('scroll',function(){var h=document.documentElement,p=Math.round((scrollY+innerHeight)/h.scrollHeight*100);marks.forEach(function(m){if(p>=m&&!sent[m]){sent[m]=1;ev('scroll_depth',{percent:m});}});},{passive:true});
 })();</script>
+<button type="button" class="share-fab" data-share aria-label="Share this page" title="Share this page"><svg class="ic-share" viewBox="0 0 24 24" aria-hidden="true"><circle cx="18" cy="5" r="2.5"/><circle cx="6" cy="12" r="2.5"/><circle cx="18" cy="19" r="2.5"/><path d="M8.2 10.8l7.6-4.4M8.2 13.2l7.6 4.4"/></svg></button>
+<script src="/assets/js/share.js" defer></script>
 </body>
 </html>
