@@ -4,7 +4,7 @@ on:
     branches: [main]
   # 수동 실행: 사이트 전체(사이트맵 주소 전부)를 다시 알림
   workflow_dispatch:
-  # 이 파일을 고치는 PR에서는 가이드 1개만 보내 응답을 확인(진단용)
+  # 이 파일을 고치는 PR에서는 첫 화면+가이드 1개만 보내 응답을 확인(진단용)
   pull_request:
     paths: ['.github/workflows/indexnow.yml']
 jobs:
@@ -27,19 +27,28 @@ jobs:
             workflow_dispatch)
               URLS=$(grep -o '<loc>[^<]*' sitemap.xml | sed 's/<loc>//' | sort -u) ;;
             pull_request)
-              URLS="https://onseezak.com/guide/how-to-measure/" ;;
+              URLS="https://onseezak.com/ https://onseezak.com/guide/how-to-measure/" ;;
             *)
               URLS=$(git diff --name-only HEAD~1 HEAD -- '*.html' | grep -v '^404.html$' | sed -e 's#index\.html$##' -e 's#^#https://onseezak.com/#' | sort -u) ;;
           esac
           [ -z "$URLS" ] && { echo "no page changes"; exit 0; }
 
-          JSON=$(printf '%s\n' $URLS | python3 -c "import sys,json;print(json.dumps({'host':'onseezak.com','key':'$KEY','keyLocation':'https://onseezak.com/$KEY.txt','urlList':[l.strip() for l in sys.stdin if l.strip()]}))")
+          mk() { printf '%s\n' $1 | python3 -c "import sys,json;print(json.dumps({'host':'onseezak.com','key':'$KEY','keyLocation':'https://onseezak.com/$KEY.txt','urlList':[l.strip() for l in sys.stdin if l.strip()]}))"; }
+          JSON=$(mk "$URLS")
+          # 네이버는 첫 화면 주소(https://onseezak.com/)를 "Invalid urls"(422)로 거절함(2026-12-17 확인) → 네이버에는 첫 화면을 빼고 보냄
+          NURLS=$(printf '%s\n' $URLS | grep -vx 'https://onseezak.com/' || true)
+          NJSON=$(mk "$NURLS")
           echo "$JSON"
 
           # Bing은 api.indexnow.org와 Bing 직접 주소 둘 다 보냄(한쪽이 막혀도 전달되도록)
           FAIL=0
           for EP in https://api.indexnow.org/indexnow https://www.bing.com/indexnow https://searchadvisor.naver.com/indexnow; do
-            CODE=$(curl -s -o resp.txt -w "%{http_code}" -X POST "$EP" -H 'Content-Type: application/json; charset=utf-8' -d "$JSON" || echo 000)
+            BODY="$JSON"
+            if [ "$EP" = "https://searchadvisor.naver.com/indexnow" ]; then
+              [ -z "$NURLS" ] && { echo "$EP 보낼 주소 없음(첫 화면만 바뀜)"; continue; }
+              BODY="$NJSON"
+            fi
+            CODE=$(curl -s -o resp.txt -w "%{http_code}" -X POST "$EP" -H 'Content-Type: application/json; charset=utf-8' -d "$BODY" || echo 000)
             echo "$EP $CODE $(head -c 500 resp.txt)"
             case "$CODE" in
               200|202) ;;
