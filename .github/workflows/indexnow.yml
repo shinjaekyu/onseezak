@@ -2,6 +2,11 @@ name: IndexNow (Bing·Naver 등 변경 알림)
 on:
   push:
     branches: [main]
+  # 수동 실행: 사이트 전체(사이트맵 주소 전부)를 다시 알림
+  workflow_dispatch:
+  # 이 파일을 고치는 PR에서는 첫 화면+가이드 1개만 보내 응답을 확인(진단용)
+  pull_request:
+    paths: ['.github/workflows/indexnow.yml']
 jobs:
   ping:
     runs-on: ubuntu-latest
@@ -12,11 +17,46 @@ jobs:
       - name: 바뀐 페이지를 IndexNow로 알림
         run: |
           KEY=$(ls *.txt | grep -E '^[0-9a-f]{32}\.txt$' | head -1 | sed 's/\.txt$//')
-          [ -z "$KEY" ] && { echo "no key"; exit 0; }
-          URLS=$(git diff --name-only HEAD~1 HEAD -- '*.html' | grep -v '^404.html$' | sed -e 's#index\.html$##' -e 's#^#https://onseezak.com/#' | sort -u)
+          [ -z "$KEY" ] && { echo "::error::키 파일 없음"; exit 1; }
+
+          # 키 파일이 실제 사이트에서 키 그대로 열리는지 먼저 확인
+          LIVE=$(curl -s "https://onseezak.com/$KEY.txt" | tr -d '\r\n ')
+          [ "$LIVE" = "$KEY" ] || { echo "::error::사이트의 키 파일 내용이 키와 다름: '$LIVE'"; exit 1; }
+
+          case "${{ github.event_name }}" in
+            workflow_dispatch)
+              URLS=$(grep -o '<loc>[^<]*' sitemap.xml | sed 's/<loc>//' | sort -u) ;;
+            pull_request)
+              URLS="https://onseezak.com/ https://onseezak.com/guide/how-to-measure/" ;;
+            *)
+              URLS=$(git diff --name-only HEAD~1 HEAD -- '*.html' | grep -v '^404.html$' | sed -e 's#index\.html$##' -e 's#^#https://onseezak.com/#' | sort -u) ;;
+          esac
           [ -z "$URLS" ] && { echo "no page changes"; exit 0; }
-          JSON=$(printf '%s\n' $URLS | python3 -c "import sys,json;print(json.dumps({'host':'onseezak.com','key':'$KEY','keyLocation':'https://onseezak.com/$KEY.txt','urlList':[l.strip() for l in sys.stdin if l.strip()]}))")
+
+          mk() { printf '%s\n' $1 | python3 -c "import sys,json;print(json.dumps({'host':'onseezak.com','key':'$KEY','keyLocation':'https://onseezak.com/$KEY.txt','urlList':[l.strip() for l in sys.stdin if l.strip()]}))"; }
+          JSON=$(mk "$URLS")
+          # 네이버는 첫 화면 주소(https://onseezak.com/)를 "Invalid urls"(422)로 거절함(2026-12-17 확인) → 네이버에는 첫 화면을 빼고 보냄
+          NURLS=$(printf '%s\n' $URLS | grep -vx 'https://onseezak.com/' || true)
+          NJSON=$(mk "$NURLS")
           echo "$JSON"
+
+          # api.indexnow.org는 Bing 등에 함께 전달됨.
+          # 참고(2026-12-17): Bing은 403 "UserForbiddedToAccessSite"를 돌려주지만
+          # Bing 웹마스터 도구 IndexNow 목록에는 주소가 실제로 접수됨 → 403은 경고로만 남김
+          FAIL=0
           for EP in https://api.indexnow.org/indexnow https://searchadvisor.naver.com/indexnow; do
-            curl -s -o /dev/null -w "$EP %{http_code}\n" -X POST "$EP" -H 'Content-Type: application/json; charset=utf-8' -d "$JSON" || true
+            BODY="$JSON"
+            if [ "$EP" = "https://searchadvisor.naver.com/indexnow" ]; then
+              [ -z "$NURLS" ] && { echo "$EP 보낼 주소 없음(첫 화면만 바뀜)"; continue; }
+              BODY="$NJSON"
+            fi
+            CODE=$(curl -s -o resp.txt -w "%{http_code}" -X POST "$EP" -H 'Content-Type: application/json; charset=utf-8' -d "$BODY" || echo 000)
+            echo "$EP $CODE $(head -c 500 resp.txt)"
+            case "$CODE" in
+              200|202) ;;
+              403) if grep -q UserForbiddedToAccessSite resp.txt; then echo "::warning::$EP 403(Bing 인증 응답, 웹마스터 도구에는 접수되는 것으로 확인)"; else echo "::warning::$EP 응답 403"; FAIL=1; fi ;;
+              *) echo "::warning::$EP 응답 $CODE — 알림이 전달되지 않았을 수 있음"; FAIL=1 ;;
+            esac
           done
+          # 실패를 숨기지 않음: 하나라도 실패하면 Actions에 빨간 표시
+          exit $FAIL
