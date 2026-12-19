@@ -1965,7 +1965,7 @@ body:has(.share-fab)::after{ content:""; display:block; height:calc(var(--contro
   .vd-nums dd{font-size:calc(var(--text-7) * 1)}
   .vd-prod__list{grid-auto-flow:row;grid-template-columns:repeat(4,1fr);overflow:visible}
   .vd-store__inner{display:grid;grid-template-columns:1fr 1fr;max-width:var(--container);margin:0 auto}
-  .vd-store__img{aspect-ratio:auto;height:100%;max-height:calc(var(--space-8) * 6)}
+  .vd-store__img{aspect-ratio:4/3;width:100%;height:100%;max-height:calc(var(--space-8) * 6)}
   .vd-store__copy{align-self:center;padding:var(--space-7) var(--space-6)}
   .vd-faq .vd-wrap{display:grid;grid-template-columns:1fr 2fr;gap:var(--space-6)}
   .vd-faq__list,.vd-faq__foot{grid-column:2}
