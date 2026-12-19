@@ -1086,6 +1086,11 @@ body{ padding-bottom:calc(var(--control-h) + env(safe-area-inset-bottom,0px)); }
   .ab-kb__inner{ grid-template-columns:1fr 1fr; }
   .ab-info__inner{ grid-template-columns:3fr 2fr; }
 }
+/* 오늘시작 한눈에 사실표 (2026-12-19) */
+.ab-facts{ background:var(--color-bg); padding-block:var(--space-7); padding-inline:var(--gutter-l) var(--gutter-r); border-bottom:var(--border) solid var(--color-line); }
+.ab-facts__inner{ max-width:var(--container); margin-inline:auto; display:grid; gap:var(--space-4); }
+.ab-facts .ab-info__list{ max-width:calc(var(--measure) + var(--space-8) + var(--space-8)); }
+.ab-facts .ab-info__list a{ color:var(--color-brand); }
 /* 제작 과정 (2026-10-19) */
 .ab-make{ background:var(--color-bg); padding-block:var(--space-8); padding-inline:var(--gutter-l) var(--gutter-r); }
 .ab-make__inner{ max-width:var(--container); margin-inline:auto; display:grid; gap:var(--space-5); }
