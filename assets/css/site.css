@@ -1859,6 +1859,9 @@ body.home{ --text-0:13px; --text-1:13px; --text-2:16px; --text-3:16px; --text-5:
 @media (min-width:900px){ .faqhi img{ width:calc(var(--space-8) * 1.5); } }
 /* 404 오늘이 (2026-12-13) */
 .nf__img{ justify-self:center; width:calc(var(--space-8) * 2.5); max-width:100%; height:auto; border-radius:var(--radius-sm); }
+
+/* 매장 사진 3장: 상담 장면 추가 (2026-12-13) */
+@media (min-width:600px){ .fs-photos__pair--3{ grid-template-columns:repeat(3,1fr); } }
 /* ============================================================
    페이지 링크 보내기 버튼 (2026-12-15, 시안 A: 오른쪽 아래 떠 있는 작은 버튼, 12-15 jack 요청으로 분홍 채움 — 주요 버튼과 같은 색)
    누르면 휴대폰 공유창(카톡·문자·메일), 공유창 없는 PC는 주소 복사 — /assets/js/share.js
