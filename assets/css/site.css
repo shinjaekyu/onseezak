@@ -1978,3 +1978,23 @@ body:has(.share-fab)::after{ content:""; display:block; height:calc(var(--contro
   .vd-hero__copy{grid-column:1;grid-row:1;align-self:center;max-width:none;margin:0;padding-left:max(var(--gutter-l-lg),calc((100vw - var(--container)) / 2 + var(--space-4)))}
 }
 .vd-nw,.vd-more{white-space:nowrap}
+
+/* 가이드 글 끝 매장 안내(2026-12-23) */
+.gvisit{ background:var(--color-bg); padding-block:0 var(--space-7); padding-inline:var(--gutter-l) var(--gutter-r); }
+.gvisit__card{ max-width:var(--container); margin-inline:auto; display:grid; border:var(--border) solid var(--color-line); border-radius:var(--radius-md); overflow:hidden; }
+.gvisit__img{ display:block; width:100%; height:100%; aspect-ratio:3/2; object-fit:cover; object-position:top; }
+.gvisit__body{ word-break:keep-all; padding:var(--space-4); display:grid; gap:var(--space-3); align-content:center; }
+.gvisit__body p, .gvisit__body h2{ margin:0; }
+.gvisit__body h2{ font-size:var(--text-5); line-height:var(--leading-tight); text-wrap:balance; }
+.gvisit__label{ font-size:var(--text-1); font-weight:700; color:var(--color-accent); }
+.gvisit__facts{ margin:0; padding:var(--space-3) 0 0; list-style:none; display:grid; gap:var(--space-2); border-top:var(--border) solid var(--color-line); font-size:var(--text-2); color:var(--color-muted); }
+.gvisit__facts a{ color:var(--color-text); font-weight:700; white-space:nowrap; }
+.gvisit__cta{ display:grid; gap:var(--space-2); padding-right:var(--space-6); } /* 모바일: 떠 있는 공유 버튼과 겹치지 않게 오른쪽을 비움 */
+@media (min-width:900px){
+  .gvisit__card{ grid-template-columns:5fr 7fr; }
+  .gvisit__card{ position:relative; }
+  .gvisit__img{ position:absolute; inset:0 auto 0 0; width:41.667%; aspect-ratio:auto; }
+  .gvisit__body{ grid-column:2; }
+  .gvisit__body{ padding:var(--space-6); }
+  .gvisit__cta{ display:flex; gap:var(--space-3); padding-right:0; }
+}
