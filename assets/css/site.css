@@ -1961,7 +1961,7 @@ body:has(.share-fab)::after{ content:""; display:block; height:calc(var(--contro
   .vd-hero{min-height:calc(100vh - var(--space-7) - var(--promo-h,0px));max-height:calc(var(--space-8) * 9)}
   .vd-hero__copy{padding:var(--space-8) var(--gutter-r-lg) var(--space-8) var(--gutter-l-lg)}
   .vd-doors,.vd-prod,.vd-faq{padding:var(--space-8) 0}
-  .vd-doors__list{grid-template-columns:2fr 1fr 1fr}
+  .vd-doors__list{grid-template-columns:1fr 1fr}
   .vd-door{align-content:start;min-height:calc(var(--space-8) * 2)}
   .vd-door__go{top:auto;bottom:var(--space-4);transform:none}
   .vd-nums__list{grid-template-columns:repeat(4,1fr)}
@@ -2031,4 +2031,18 @@ body:has(.share-fab)::after{ content:""; display:block; height:calc(var(--contro
   .fs-ask__list{ grid-template-columns:repeat(3,1fr); column-gap:var(--space-5); }
   .fs-ask__list div{ align-content:start; padding:var(--space-4) 0; }
   .fs-price__inner{ grid-template-columns:1fr 1fr; gap:var(--space-7); }
+}
+
+/* 2026-12-26 제품: 가격·구매를 사진 바로 아래로, 영상·사례는 그다음 */
+.gal--more>.gal__video:first-child{margin-top:0}
+.gal--more>.rf:first-child{margin-top:0}
+.way{margin:0 0 var(--space-2);padding:var(--space-3);display:grid;gap:var(--space-2);background:var(--color-surface);border-radius:var(--radius-sm);font-size:var(--text-2)}
+.way>div{display:grid;grid-template-columns:calc(var(--space-8) + var(--space-3)) 1fr;gap:var(--space-2)}
+.way dt{font-weight:700;color:var(--color-text)}
+.way dd{margin:0;color:var(--color-text)}
+.vd-prod__list em{font-style:normal;font-size:var(--text-3);font-weight:700}
+@media (min-width:900px){
+  .pd__inner--more{grid-template-rows:auto auto 1fr}
+  .pd__inner--more>.pinfo{grid-column:2;grid-row:2 / span 2}
+  .pd__inner--more>.gal--more{grid-column:1;grid-row:3}
 }
