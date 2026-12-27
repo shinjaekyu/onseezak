@@ -2047,18 +2047,21 @@ body:has(.share-fab)::after{ content:""; display:block; height:calc(var(--contro
   .pd__inner--more>.gal--more{grid-column:1;grid-row:3}
 }
 
-/* 신년 이벤트 글(2026-12-27, jack 선택 A안) */
-.ny-top{ display:grid; gap:var(--space-3); padding:var(--space-5) var(--space-4); background:var(--color-brand); color:var(--color-bg); border-radius:var(--radius-md); word-break:keep-all; }
-.ny-top p{ margin:0; }
-.ny-meta{ display:flex; flex-wrap:wrap; align-items:center; gap:var(--space-2); font-size:var(--text-2); font-weight:600; }
-.ny-year{ font-size:var(--text-8); font-weight:800; line-height:1; }
-@supports ((-webkit-background-clip:text) or (background-clip:text)){
-  .ny-year{ justify-self:start; color:transparent; background:url(/assets/img/event-2027-fabric.webp) center/cover; -webkit-background-clip:text; background-clip:text; }
-}
-@media (forced-colors:active){ .ny-year{ color:CanvasText; background:none; } }
+/* 신년 이벤트 글(2026-12-27, 모델 사진·분홍 2027) */
+.ny-top{ background:var(--color-surface); border-radius:var(--radius-md); overflow:hidden; word-break:keep-all; }
+.ny-top__txt{ display:grid; gap:var(--space-2); padding:var(--space-4) var(--space-4) var(--space-3); }
+.ny-top__txt p{ margin:0; }
+.ny-meta{ font-size:var(--text-2); font-weight:700; }
+.ny-meta span{ display:block; }
 .ny-title{ margin:0; font-size:var(--text-6); line-height:1.25; }
-.ny-by{ font-size:var(--text-1); }
-.ny-by a{ color:inherit; }
+.ny-top__art{ margin:0; }
+.ny-top__art img{ display:block; width:100%; height:auto; }
+.ny-cap{ margin:calc(var(--space-4) * -1) 0 0; font-size:var(--text-1); color:var(--color-muted); }
+.ny-cap a{ color:inherit; }
+@media (min-width:900px){
+  .ny-top{ position:relative; width:min(var(--container),calc(100vw - var(--space-6))); margin-inline:calc(50% - min(var(--container),100vw - var(--space-6)) / 2); }
+  .ny-top__txt{ position:absolute; inset:0 auto auto 0; padding:4% 0 0 4.4%; }
+}
 .ny-ben{ list-style:none; margin:0 0 var(--space-3); padding:0; border-top:var(--border) solid var(--color-text); }
 .ny-ben li{ display:grid; grid-template-columns:var(--space-5) 1fr; gap:var(--space-2); padding-block:var(--space-3); border-bottom:var(--border) solid var(--color-line); }
 .ny-ben__n{ font-weight:700; color:var(--color-accent); }
