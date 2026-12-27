@@ -2046,3 +2046,17 @@ body:has(.share-fab)::after{ content:""; display:block; height:calc(var(--contro
   .pd__inner--more>.pinfo{grid-column:2;grid-row:2 / span 2}
   .pd__inner--more>.gal--more{grid-column:1;grid-row:3}
 }
+
+/* 신년 이벤트 글(2026-12-27, jack 선택 A안) */
+.ny-top{ display:grid; gap:var(--space-3); padding:var(--space-5) var(--space-4); background:var(--color-brand); color:var(--color-bg); border-radius:var(--radius-md); word-break:keep-all; }
+.ny-top p{ margin:0; }
+.ny-meta{ display:flex; flex-wrap:wrap; align-items:center; gap:var(--space-2); font-size:var(--text-2); font-weight:600; }
+.ny-year{ font-size:var(--text-8); font-weight:800; line-height:1; }
+.ny-title{ margin:0; font-size:var(--text-6); line-height:1.25; }
+.ny-by{ font-size:var(--text-1); }
+.ny-by a{ color:inherit; }
+.ny-ben{ list-style:none; margin:0 0 var(--space-3); padding:0; border-top:var(--border) solid var(--color-text); }
+.ny-ben li{ display:grid; grid-template-columns:var(--space-5) 1fr; gap:var(--space-2); padding-block:var(--space-3); border-bottom:var(--border) solid var(--color-line); }
+.ny-ben__n{ font-weight:700; color:var(--color-accent); }
+.ny-ben b{ display:block; font-size:var(--text-4); line-height:var(--leading-tight); }
+.ny-ben div span{ color:var(--color-muted); font-size:var(--text-2); }
