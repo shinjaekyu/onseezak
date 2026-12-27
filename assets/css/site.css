@@ -2052,6 +2052,10 @@ body:has(.share-fab)::after{ content:""; display:block; height:calc(var(--contro
 .ny-top p{ margin:0; }
 .ny-meta{ display:flex; flex-wrap:wrap; align-items:center; gap:var(--space-2); font-size:var(--text-2); font-weight:600; }
 .ny-year{ font-size:var(--text-8); font-weight:800; line-height:1; }
+@supports ((-webkit-background-clip:text) or (background-clip:text)){
+  .ny-year{ justify-self:start; color:transparent; background:url(/assets/img/event-2027-fabric.webp) center/cover; -webkit-background-clip:text; background-clip:text; }
+}
+@media (forced-colors:active){ .ny-year{ color:CanvasText; background:none; } }
 .ny-title{ margin:0; font-size:var(--text-6); line-height:1.25; }
 .ny-by{ font-size:var(--text-1); }
 .ny-by a{ color:inherit; }
