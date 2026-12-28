@@ -2067,3 +2067,13 @@ body:has(.share-fab)::after{ content:""; display:block; height:calc(var(--contro
 .ny-ben__n{ font-weight:700; color:var(--color-accent); }
 .ny-ben b{ display:block; font-size:var(--text-4); line-height:var(--leading-tight); }
 .ny-ben div span{ color:var(--color-muted); font-size:var(--text-2); }
+
+/* 접기 (출처·질문 목록) */
+.fold > summary{ cursor:pointer; list-style:none; display:flex; align-items:center; justify-content:space-between; gap:var(--space-3); min-height:var(--control-h); font-size:var(--text-2); font-weight:700; }
+.fold > summary::-webkit-details-marker{ display:none; }
+.fold > summary::after{ content:"+"; color:var(--color-accent); }
+.fold[open] > summary::after{ content:"−"; }
+.fold > summary:focus-visible{ outline:none; box-shadow:var(--focus-ring); border-radius:var(--radius-sm); }
+.faqmini summary{ word-break:keep-all; }
+.art__next-all{ margin:0; }
+@media (min-width:900px){ .art__next-list:not(:has(li:nth-child(4))){ grid-template-columns:repeat(3,1fr); } }
