@@ -2046,3 +2046,13 @@ body:has(.share-fab)::after{ content:""; display:block; height:calc(var(--contro
   .pd__inner--more>.pinfo{grid-column:2;grid-row:2 / span 2}
   .pd__inner--more>.gal--more{grid-column:1;grid-row:3}
 }
+
+/* 접기 (출처·질문 목록) */
+.fold > summary{ cursor:pointer; list-style:none; display:flex; align-items:center; justify-content:space-between; gap:var(--space-3); min-height:var(--control-h); font-size:var(--text-2); font-weight:700; }
+.fold > summary::-webkit-details-marker{ display:none; }
+.fold > summary::after{ content:"+"; color:var(--color-accent); }
+.fold[open] > summary::after{ content:"−"; }
+.fold > summary:focus-visible{ outline:none; box-shadow:var(--focus-ring); border-radius:var(--radius-sm); }
+.faqmini summary{ word-break:keep-all; }
+.art__next-all{ margin:0; }
+@media (min-width:900px){ .art__next-list:not(:has(li:nth-child(4))){ grid-template-columns:repeat(3,1fr); } }
