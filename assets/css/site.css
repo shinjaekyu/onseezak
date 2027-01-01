@@ -1187,6 +1187,10 @@ body{ padding-bottom:calc(var(--control-h) + env(safe-area-inset-bottom,0px)); }
   .art__body-inner{ grid-template-columns:1fr 3fr; }
   .art__toc{ display:block; }
 }
+/* 900~1099px: 다음 글 3칸이 화면을 넘쳐 카드 사진을 글 위로 올림 (2027-01-02) */
+@media (min-width:900px) and (max-width:1099px){
+  .art__next-list:not(:has(li:nth-child(4))) .ghub__card{ grid-template-columns:minmax(0,1fr); align-content:start; }
+}
 /* 가이드 본문 목록·표 (토큰만 사용) */
 .art__list{ margin:0; padding-left:var(--space-5); display:grid; gap:var(--space-2); line-height:1.8; word-break:keep-all; }
 .art__tablewrap{ overflow-x:auto; -webkit-overflow-scrolling:touch; }
@@ -1712,6 +1716,14 @@ html[lang="ja"] body{ word-break:keep-all; line-break:strict; overflow-wrap:anyw
 .hdr-b2b:hover{ color:var(--color-text); text-decoration:underline; }
 .hdr-b2b:focus-visible{ outline:none; box-shadow:var(--focus-ring); border-radius:var(--radius-sm); }
 @media (min-width:900px){ .hdr-b2b{ display:inline-block; } .hdr-b2b + .hdr-langs{ margin-left:0; } }
+/* 900~979px(작은 태블릿·큰 휴대폰 가로): 가로 메뉴가 화면을 넘쳐 메뉴 버튼으로 접음, 매장 예약 버튼은 유지 (2027-01-02) */
+@media (min-width:900px) and (max-width:979px){
+  .nav, .hdr-b2b{ display:none; }
+  .header__logo small{ display:inline; }
+  .hdr-b2b + .hdr-langs{ margin-left:auto; margin-right:0; }
+  .menu-btn{ display:inline-flex; }
+  .header.is-open .mnav{ display:block; box-sizing:border-box; padding-inline:var(--space-2); max-height:calc(100dvh - var(--promo-h,0px) - var(--space-7)); overflow-y:auto; }
+}
 .b2b{ background:var(--color-bg); border-top:var(--border) solid var(--color-line); padding-block:var(--space-6); padding-inline:var(--gutter-l) var(--gutter-r); }
 .b2b__inner{ max-width:var(--container); margin:0 auto; display:grid; gap:var(--space-4); }
 .b2b__title{ margin:0 0 var(--space-2); font-size:var(--text-5); line-height:var(--leading-tight); color:var(--color-text); }
