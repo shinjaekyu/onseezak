@@ -1187,6 +1187,10 @@ body{ padding-bottom:calc(var(--control-h) + env(safe-area-inset-bottom,0px)); }
   .art__body-inner{ grid-template-columns:1fr 3fr; }
   .art__toc{ display:block; }
 }
+/* 900~1099px: 다음 글 3칸이 화면을 넘쳐 카드 사진을 글 위로 올림 (2027-01-02) */
+@media (min-width:900px) and (max-width:1099px){
+  .art__next-list:not(:has(li:nth-child(4))) .ghub__card{ grid-template-columns:minmax(0,1fr); align-content:start; }
+}
 /* 가이드 본문 목록·표 (토큰만 사용) */
 .art__list{ margin:0; padding-left:var(--space-5); display:grid; gap:var(--space-2); line-height:1.8; word-break:keep-all; }
 .art__tablewrap{ overflow-x:auto; -webkit-overflow-scrolling:touch; }
@@ -1712,6 +1716,14 @@ html[lang="ja"] body{ word-break:keep-all; line-break:strict; overflow-wrap:anyw
 .hdr-b2b:hover{ color:var(--color-text); text-decoration:underline; }
 .hdr-b2b:focus-visible{ outline:none; box-shadow:var(--focus-ring); border-radius:var(--radius-sm); }
 @media (min-width:900px){ .hdr-b2b{ display:inline-block; } .hdr-b2b + .hdr-langs{ margin-left:0; } }
+/* 900~979px(작은 태블릿·큰 휴대폰 가로): 가로 메뉴가 화면을 넘쳐 메뉴 버튼으로 접음, 매장 예약 버튼은 유지 (2027-01-02) */
+@media (min-width:900px) and (max-width:979px){
+  .nav, .hdr-b2b{ display:none; }
+  .header__logo small{ display:inline; }
+  .hdr-b2b + .hdr-langs{ margin-left:auto; margin-right:0; }
+  .menu-btn{ display:inline-flex; }
+  .header.is-open .mnav{ display:block; box-sizing:border-box; padding-inline:var(--space-2); max-height:calc(100dvh - var(--promo-h,0px) - var(--space-7)); overflow-y:auto; }
+}
 .b2b{ background:var(--color-bg); border-top:var(--border) solid var(--color-line); padding-block:var(--space-6); padding-inline:var(--gutter-l) var(--gutter-r); }
 .b2b__inner{ max-width:var(--container); margin:0 auto; display:grid; gap:var(--space-4); }
 .b2b__title{ margin:0 0 var(--space-2); font-size:var(--text-5); line-height:var(--leading-tight); color:var(--color-text); }
@@ -2077,3 +2089,32 @@ body:has(.share-fab)::after{ content:""; display:block; height:calc(var(--contro
 .faqmini summary{ word-break:keep-all; }
 .art__next-all{ margin:0; }
 @media (min-width:900px){ .art__next-list:not(:has(li:nth-child(4))){ grid-template-columns:repeat(3,1fr); } }
+/* 신년 이벤트 글: 스토어 손님을 매장 방문으로 잇는 구역 (2027-01-01) */
+.ny-visit{ margin-block:var(--space-6); }
+.ny-visit__list{ list-style:none; margin:var(--space-4) 0; padding:0; display:grid; gap:var(--space-4); }
+.ny-visit__list li{ display:grid; align-content:start; gap:var(--space-1); word-break:keep-all; }
+.ny-visit__list img{ display:block; width:100%; height:auto; aspect-ratio:4 / 3; object-fit:cover; object-position:50% 25%; border-radius:var(--radius-md); background:var(--color-surface); margin-bottom:var(--space-1); }
+.ny-visit__list b{ font-size:var(--text-4); line-height:var(--leading-tight); }
+.ny-visit__list span{ font-size:var(--text-2); color:var(--color-muted); }
+.ny-visit__fact{ font-weight:600; word-break:keep-all; }
+.ny-visit__btns{ display:flex; flex-wrap:wrap; gap:var(--space-2); }
+@media (min-width:700px){ .ny-visit__list{ grid-template-columns:repeat(3,1fr); gap:var(--space-3); } .ny-visit__list img{ aspect-ratio:3 / 4; } }
+@media (max-width:479px){ .ny-visit__btns .btn{ width:100%; } }
+.nw-post__body .ny-visit__way{ margin:var(--space-3) 0 0; font-size:var(--text-2); }
+@media (max-width:699px){ .ny-visit__list{ grid-template-columns:repeat(3,1fr); gap:var(--space-2); } .ny-visit__list img{ aspect-ratio:3 / 4; border-radius:var(--radius-sm); } .ny-visit__list b{ font-size:var(--text-2); } }
+/* 신년 이벤트 첫 화면: 메인 첫 화면과 같은 문장 규칙(2027-01-02) */
+.ny-hero{ position:relative; background:var(--color-brand); color:var(--color-bg); }
+.ny-hero__img{ display:block; width:100%; height:auto; aspect-ratio:10 / 9; object-fit:cover; object-position:50% 30%; }
+.ny-hero::after{ content:""; position:absolute; inset:0; background:linear-gradient(to top,var(--color-brand) 42%,color-mix(in srgb,var(--color-brand) 80%,transparent) 50%,transparent 70%); }
+.ny-hero__txt{ position:relative; z-index:1; margin-top:-30%; padding:0 var(--space-4) var(--space-4); display:grid; justify-items:start; gap:var(--space-3); }
+.ny-hero__ev{ margin:0; font-size:var(--text-2); font-weight:700; }
+.ny-hero__h{ margin:0; font-size:clamp(52px,15vw,64px); line-height:1.26; letter-spacing:-.04em; }
+.ny-hero__h em{ font-style:normal; display:inline-block; line-height:1.16; background:var(--color-accent); padding:0 var(--space-2); border-radius:var(--radius-sm); }
+@media (min-width:900px){
+  .ny-hero{ min-height:calc(var(--space-8) * 5); display:flex; align-items:center; }
+  .ny-hero__img{ aspect-ratio:auto; position:absolute; right:0; top:0; width:58%; height:100%; object-fit:cover; object-position:50% 20%; }
+  .ny-hero::after{ background:linear-gradient(90deg,var(--color-brand) 42%,color-mix(in srgb,var(--color-brand) 70%,transparent) 54%,transparent 72%); }
+  .ny-hero__txt{ margin:0; padding:var(--space-5) var(--space-6); gap:var(--space-4); }
+  .ny-hero__ev{ font-size:var(--text-4); }
+  .ny-hero__h{ font-size:clamp(64px,6.6vw,84px); }
+}
