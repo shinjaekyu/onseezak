@@ -2077,3 +2077,14 @@ body:has(.share-fab)::after{ content:""; display:block; height:calc(var(--contro
 .faqmini summary{ word-break:keep-all; }
 .art__next-all{ margin:0; }
 @media (min-width:900px){ .art__next-list:not(:has(li:nth-child(4))){ grid-template-columns:repeat(3,1fr); } }
+/* 신년 이벤트 글: 스토어 손님을 매장 방문으로 잇는 구역 (2027-01-01) */
+.ny-visit{ margin-block:var(--space-6); }
+.ny-visit__list{ list-style:none; margin:var(--space-4) 0; padding:0; display:grid; gap:var(--space-4); }
+.ny-visit__list li{ display:grid; align-content:start; gap:var(--space-1); word-break:keep-all; }
+.ny-visit__list img{ display:block; width:100%; height:auto; aspect-ratio:4 / 3; object-fit:cover; object-position:50% 25%; border-radius:var(--radius-md); background:var(--color-surface); margin-bottom:var(--space-1); }
+.ny-visit__list b{ font-size:var(--text-4); line-height:var(--leading-tight); }
+.ny-visit__list span{ font-size:var(--text-2); color:var(--color-muted); }
+.ny-visit__fact{ font-weight:600; word-break:keep-all; }
+.ny-visit__btns{ display:flex; flex-wrap:wrap; gap:var(--space-2); }
+@media (min-width:700px){ .ny-visit__list{ grid-template-columns:repeat(3,1fr); gap:var(--space-3); } .ny-visit__list img{ aspect-ratio:3 / 4; } }
+@media (max-width:479px){ .ny-visit__btns .btn{ width:100%; } }
